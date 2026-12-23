@@ -10,9 +10,9 @@ At the end of a release cycle for EdgeX Foundry there is series of final steps t
 
 ## Triggers
 
-* The job will trigger on merged changes into the `release` branch, the branch this job lives in. 
+* The job will trigger on merged changes into the `release-lts` branch, the branch this job lives in.
 * This job also checks to see if the YAML file has changed. If there are no changes to the YAML file then that specific repository's artifacts will be not triggered for release.
-* During the pull request stage the job will lint the YAML files and print out the release information in the Jenkins logs.
+* During the pull request stage the job will lint the YAML files and do a dry run that prints what would be pushed and published in the GitHub Actions logs.
 
 ## Usage
 

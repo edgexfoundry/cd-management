@@ -1,0 +1,18 @@
+name: Release
+on:
+  push:
+    branches: [release, release-lts]
+    paths: ['release/*.yaml']
+  pull_request:
+    branches: [release, release-lts]
+    paths: ['release/*.yaml']
+jobs:
+  release:
+    if: github.repository_owner == 'edgexfoundry'
+    uses: edgexfoundry/edgex-global-pipelines/.github/workflows/cd-release.yml@stable
+    with:
+      # A merge releases the changed files, a pull request never does
+      dry-run: ${{ github.event_name == 'pull_request' }}
+    secrets: inherit
+    permissions:
+      contents: read
