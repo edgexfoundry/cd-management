@@ -1,0 +1,15 @@
+---
+name: 'sample-service'
+version: '4.1.0'
+releaseName: 'main'
+releaseStream: 'main'
+lts: false
+repo: 'https://github.com/edgexfoundry/sample-service.git'
+commitId: 'fd6932342d75abe1cc4cc10ec549893937131c12'
+gitTag: true
+dockerImages: true
+dockerForce: false
+docker:
+  - image: ghcr.io/edgexfoundry/sample-service
+    destination:
+      - docker.io/edgexfoundry/sample-service
